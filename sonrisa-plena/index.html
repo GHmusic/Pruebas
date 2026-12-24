@@ -54,7 +54,7 @@ header .btn{min-height:44px;padding:10px 20px;font-size:15px;white-space:nowrap}
 @media(max-width:820px){header nav{display:none}}
 
 /* Recorrido */
-#recorrido{position:relative;height:520vh;background:var(--noche)}
+#recorrido{position:relative;height:380vh;background:var(--noche)}
 .escenario{position:sticky;top:98px;height:calc(100vh - 98px);height:calc(100svh - 98px);overflow:hidden;color:#fff;background:var(--noche)}
 .capa{position:absolute;inset:0;opacity:0;will-change:transform,opacity}
 .capa:first-child{opacity:1}
@@ -66,11 +66,22 @@ header .btn{min-height:44px;padding:10px 20px;font-size:15px;white-space:nowrap}
 .texto h1,.texto h2{font-size:clamp(38px,6vw,76px);line-height:1.02}
 .texto p{font-size:clamp(17px,1.5vw,20px);line-height:1.5;margin-top:16px;max-width:30em}
 .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;text-shadow:none}
-.paradas{position:absolute;left:var(--lado);right:var(--lado);bottom:clamp(14px,3vh,30px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.4vw,18px)}
-.paradas button{appearance:none;background:none;border:0;color:#fff;font:600 15px/1.3 Inter,system-ui,sans-serif;text-align:left;padding:12px 0;min-height:48px;cursor:pointer}
-.paradas i{display:block;height:3px;border-radius:3px;background:rgba(255,255,255,.35);margin-bottom:9px;overflow:hidden}
-.paradas i::after{content:"";display:block;height:100%;background:var(--durazno);transform:scaleX(var(--p,0));transform-origin:0 50%}
-@media(max-width:600px){.paradas button{font-size:13px}}
+.sigue{position:absolute;left:50%;bottom:clamp(16px,3.5vh,34px);transform:translateX(-50%);display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 10px 8px 24px;border:0;border-radius:99px;background:#fff;color:var(--noche);font:600 17px/1.2 Inter,system-ui,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 10px 30px -8px rgba(12,22,50,.6)}
+.sigue:hover{background:var(--claro)}
+.sigue i{width:38px;height:38px;border-radius:50%;background:var(--azul);display:grid;place-items:center;flex:none}
+.sigue svg{width:20px;height:20px;animation:baja 1.5s ease-in-out infinite}
+@keyframes baja{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
+.puntos{position:absolute;right:max(1.2vw,2px);top:62%;transform:translateY(-50%);display:grid}
+.puntos button{width:40px;height:40px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.puntos button::after{content:"";width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(15,28,60,.35);transition:transform .25s,background .25s}
+.puntos button[aria-current=true]::after{background:#fff;transform:scale(1.6)}
+.texto p{text-wrap:balance}
+.saltar{display:none;min-height:44px;align-items:center;font-size:15px;text-underline-offset:4px}
+@media(max-width:820px){.saltar{display:inline-flex}}
+/* celular pequeño: se libera espacio para la foto */
+@media(max-width:600px) and (max-height:700px){.puntos,.texto.fin p{display:none}.texto{top:24px}}
+/* celular acostado: poco alto, solo título y botón */
+@media(max-height:520px){.texto{top:14px}.texto h1,.texto h2{font-size:30px}.texto p,.texto .acciones{display:none}.puntos{display:none}}
 /* en vertical, el último texto va abajo para no tapar la cara */
 @media(max-aspect-ratio:4/5){.texto.fin{top:auto;bottom:108px}.pantalla{min-height:400px}}
 
@@ -150,12 +161,12 @@ footer a{display:inline-block;padding:10px 0;margin:-10px 0}
 }
 @media(max-width:480px){
   .marca{font-size:18px}
-  .acciones .btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){
   #recorrido{height:auto}
   .escenario{position:relative;top:0}
-  .paradas{display:none}
+  .puntos,.saltar{display:none}
+  .sigue svg{animation:none}
   *{transition:none!important}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
@@ -192,16 +203,17 @@ footer a{display:inline-block;padding:10px 0;margin:-10px 0}
     <div class="sombra"></div>
     <div class="texto">
       <h1>Pasa adelante, te estábamos esperando</h1>
-      <p>Clínica dental para toda la familia. Baja por la página y conoce el lugar antes de venir.</p>
-      <div class="acciones"><a class="btn" href="#cita">Pedir cita por WhatsApp</a><a class="btn linea" href="#tratamientos">Ver tratamientos</a></div>
+      <p>Clínica dental para toda la familia. Conoce el lugar antes de venir.</p>
+      <div class="acciones"><a class="btn" href="#cita">Pedir cita por WhatsApp</a><a class="saltar" href="#tratamientos">Saltar recorrido</a></div>
     </div>
     <div class="texto"><h2>Aquí te recibimos por tu nombre</h2><p>Llegas a la hora de tu cita, avisas en recepción y te sientas un momento. Nada más.</p></div>
     <div class="texto"><h2>Primero te explicamos</h2><p>Ves qué tiene tu diente, qué opciones hay y cuánto cuesta cada una. Tú decides.</p></div>
     <div class="texto fin"><h2>Y sales sonriendo</h2><p>El día antes de tu próxima cita te escribimos para recordártela.</p>
       <div class="acciones"><a class="btn" href="#cita">Pedir cita por WhatsApp</a></div></div>
-    <div class="paradas" role="group" aria-label="Paradas del recorrido">
-      <button type="button"><i></i>Llegada</button><button type="button"><i></i>Recepción</button><button type="button"><i></i>Consultorio</button><button type="button"><i></i>Tu sonrisa</button>
+    <div class="puntos" role="group" aria-label="Paradas del recorrido">
+      <button type="button" aria-label="Llegada"></button><button type="button" aria-label="Recepción"></button><button type="button" aria-label="Consultorio"></button><button type="button" aria-label="Tu sonrisa"></button>
     </div>
+    <button type="button" class="sigue" id="sigue"><span>Desliza para entrar</span><i><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v13M4.5 10.5 10 16l5.5-5.5"/></svg></i></button>
   </div>
 </section>
 
@@ -292,15 +304,17 @@ const lim=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const suave=x=>x*x*(3-2*x);
 
 /* ---- Recorrido: la posición del scroll (0 a 4) mueve la cámara ---- */
-const zona=$('#recorrido'),capas=$$('.capa'),textos=$$('.texto'),botones=$$('.paradas button'),barras=$$('.paradas i');
+const zona=$('#recorrido'),capas=$$('.capa'),textos=$$('.texto'),puntos=$$('.puntos button'),sigue=$('#sigue'),letrero=$('#sigue span');
 const quieto=matchMedia('(prefers-reduced-motion:reduce)');
 /* foco: punto de cada foto (fracción 0 a 1) hacia el que avanza la cámara */
 const foco=[[.5,.6],[.565,.24],[.56,.2],[.58,.45]];
 const acerca=[1.9,1.55,1.4,1.06];
 const C=.16; /* medio ancho del fundido entre escenas */
-let actual=0,meta=0,corriendo=false;
+let actual=0,meta=0,corriendo=false,invitacion=0,viaje=0;
 const largo=()=>zona.offsetHeight-$('.escenario').offsetHeight;
 const inicio=()=>zona.getBoundingClientRect().top+scrollY-98;
+const letreros=[matchMedia('(hover:hover) and (pointer:fine)').matches?'Baja para entrar':'Desliza para entrar','Pasar al consultorio','Ver el resultado','Ver tratamientos'];
+const escena=t=>Math.min(3,Math.floor(t+.05));
 function pinta(t){
   capas.forEach((c,k)=>{
     const entra=k?lim((t-(k-C))/(2*C)):1;
@@ -309,20 +323,22 @@ function pinta(t){
     const op=sale>=1?0:suave(entra);
     c.style.opacity=op;c.style.visibility=op>.001?'visible':'hidden';
     if(op<=.001)return;
-    const p=lim((t-(k-C))/(1+2*C));
+    const p=k?lim((t-(k-C))/(1+2*C)):lim(t/(1+C)); /* la primera responde desde el primer movimiento */
     /* en pantallas angostas la foto se recorta a los lados: se corrige el foco */
     const W=c.offsetWidth,H=c.offsetHeight,iw=Math.max(W,H*16/9);
     const x=k<3?lim(.5+(foco[k][0]-.5)*iw/W):.5;
     c.style.transformOrigin=x*100+'% '+foco[k][1]*100+'%';
-    c.style.transform=`scale(${1+(acerca[k]-1)*p**1.7})`;
+    c.style.transform=`scale(${1+(acerca[k]-1)*p**(k?1.7:1.2)})`;
   });
   textos.forEach((x,k)=>{
     const a=k?lim((t-(k+.12))/.18):1,b=k<3?lim((t-(k+.66))/.18):0,op=a*(1-b);
     x.style.opacity=op;x.style.visibility=op>.02?'visible':'hidden';
     x.style.transform=`translateY(${(1-a)*24-b*24}px)`;
   });
-  barras.forEach((b,k)=>b.style.setProperty('--p',lim(t-k)));
-  botones.forEach((b,k)=>b.setAttribute('aria-current',k===Math.min(3,Math.floor(t))));
+  const e=escena(t);
+  puntos.forEach((b,k)=>b.setAttribute('aria-current',k===e));
+  const l=quieto.matches?letreros[3]:letreros[e];
+  if(letrero.textContent!==l)letrero.textContent=l;
 }
 function cuadro(){
   actual+=(meta-actual)*.12;
@@ -331,12 +347,49 @@ function cuadro(){
   if(actual!==meta)requestAnimationFrame(cuadro);else corriendo=false;
 }
 function mide(){
+  invitacion=0;
   if(quieto.matches){actual=meta=0;pinta(0);return}
   meta=lim((scrollY-inicio())/largo())*4;
   if(!corriendo){corriendo=true;requestAnimationFrame(cuadro)}
 }
 addEventListener('scroll',mide,{passive:true});addEventListener('resize',mide);quieto.addEventListener('change',mide);
-botones.forEach((b,k)=>b.addEventListener('click',()=>scrollTo({top:inicio()+largo()*(k?(k+.42)/4:0)})));
+
+/* ---- Avanzar con un toque: la página baja sola hasta la siguiente parada ---- */
+function viaja(k){
+  const de=scrollY,a=k>3?$('#tratamientos').getBoundingClientRect().top+scrollY-98:inicio()+largo()*(k?(k+.42)/4:0);
+  if(quieto.matches){scrollTo({top:a,behavior:'instant'});return}
+  const id=++viaje,t0=performance.now(),dura=1500;
+  requestAnimationFrame(function paso(n){
+    if(id!==viaje)return;
+    const x=lim((n-t0)/dura);
+    scrollTo({top:de+(a-de)*suave(x),behavior:'instant'});
+    if(x<1)requestAnimationFrame(paso);
+  });
+}
+sigue.addEventListener('click',()=>viaja(quieto.matches?4:escena(actual)+1));
+puntos.forEach((b,k)=>b.addEventListener('click',()=>viaja(k)));
+
+/* ---- Invitación: si nadie toca nada en 2 s, la cámara se asoma a la puerta y regresa ---- */
+let espera=0;
+function detiene(){
+  viaje++;clearTimeout(espera);
+  if(invitacion){invitacion=0;mide()}
+}
+for(const e of ['pointerdown','wheel','touchstart','keydown'])addEventListener(e,detiene,{passive:true});
+addEventListener('scroll',()=>clearTimeout(espera),{passive:true,once:true});
+addEventListener('load',()=>{
+  if(quieto.matches||scrollY>4)return;
+  espera=setTimeout(()=>{
+    invitacion=1;
+    const t0=performance.now();
+    requestAnimationFrame(function asoma(n){
+      if(!invitacion)return;
+      const x=lim((n-t0)/2000);
+      actual=.3*Math.sin(Math.PI*x)**2;pinta(actual);
+      if(x<1)requestAnimationFrame(asoma);else{invitacion=0;actual=0;pinta(0)}
+    });
+  },2000);
+});
 mide();
 
 /* ---- Horario ---- */
