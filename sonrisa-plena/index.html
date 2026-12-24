@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es-GT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clínica Dental Sonrisa Plena (demo)</title>
+<meta name="claude:search" content="Sitio web de demostración de la Clínica Dental Sonrisa Plena, una clínica ficticia. Al bajar, la cámara recorre la fachada, la recepción, el consultorio y una sonrisa. Incluye tratamientos con precios de ejemplo, un formulario que arma un mensaje de cita, preguntas frecuentes y horario. Azul cobalto con acento durazno.">
+<meta name="description" content="Sitio de demostración de una clínica dental ficticia: recorrido por la clínica, tratamientos, precios de ejemplo y citas por WhatsApp.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1C3463">
+<link rel="icon" type="image/svg+xml" href="icono.svg">
+<link rel="preload" as="image" href="img/1-fachada.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --azul:#23407A;--noche:#14264B;--cielo:#5B8DEF;--claro:#DCE7FF;
+  --durazno:#FFB38A;--tinta:#18233A;--gris:#55617A;--linea:#CFD9EE;
+  --serif:'Playfair Display',Georgia,serif;
+  --lado:max(5vw,20px);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:98px}
+body{margin:0;background:#fff;color:var(--tinta);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2{font-family:var(--serif);font-weight:700;line-height:1.06;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px)}
+:focus-visible{outline:3px solid var(--durazno);outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border:0;border-radius:99px;font:600 16px/1.2 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;background:var(--durazno);color:var(--noche);transition:background .2s}
+.btn:hover{background:#FFC6A6}
+.btn.linea{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)}
+.btn.linea:hover{background:rgba(255,255,255,.14)}
+.banda{padding:clamp(64px,8vw,112px) var(--lado)}
+.caja{max-width:1200px;margin:0 auto}
+
+.salto{position:absolute;left:-999px;z-index:30;background:#fff;padding:12px 18px}
+.salto:focus{left:12px;top:12px}
+
+/* Encabezado */
+.aviso{background:var(--noche);color:#fff;font-size:14px;line-height:1.4;text-align:center;height:34px;padding:7px 12px;white-space:nowrap;overflow:hidden}
+header{position:sticky;top:0;z-index:20;background:var(--azul);color:#fff}
+header .caja{display:flex;align-items:center;gap:28px;min-height:64px;margin:0 var(--lado);max-width:none}
+.marca{display:flex;align-items:center;gap:10px;font:700 20px/1 var(--serif);text-decoration:none;margin-right:auto;white-space:nowrap}
+.marca svg{width:26px;height:26px;flex:none}
+header nav{display:flex;gap:26px}
+header nav a{text-decoration:none;font-weight:500;padding:11px 0}
+header nav a:hover{text-decoration:underline;text-underline-offset:6px}
+header .btn{min-height:44px;padding:10px 20px;font-size:15px;white-space:nowrap}
+@media(max-width:820px){header nav{display:none}}
+
+/* Recorrido */
+#recorrido{position:relative;height:520vh;background:var(--noche)}
+.escenario{position:sticky;top:98px;height:calc(100vh - 98px);height:calc(100svh - 98px);overflow:hidden;color:#fff;background:var(--noche)}
+.capa{position:absolute;inset:0;opacity:0;will-change:transform,opacity}
+.capa:first-child{opacity:1}
+.capa img{width:100%;height:100%;object-fit:cover}
+.capa:last-child img{object-position:62% 40%}
+.sombra{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(15,28,60,.5),rgba(15,28,60,0) 58%),linear-gradient(180deg,rgba(15,28,60,.66) 0%,rgba(15,28,60,.28) 42%,rgba(15,28,60,0) 60%,rgba(15,28,60,.72) 100%)}
+.texto{position:absolute;left:var(--lado);right:var(--lado);top:clamp(28px,8vh,84px);max-width:640px;opacity:0;visibility:hidden;text-shadow:0 1px 18px rgba(12,22,50,.45)}
+.texto:first-of-type{opacity:1;visibility:visible}
+.texto h1,.texto h2{font-size:clamp(38px,6vw,76px);line-height:1.02}
+.texto p{font-size:clamp(17px,1.5vw,20px);line-height:1.5;margin-top:16px;max-width:30em}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;text-shadow:none}
+.paradas{position:absolute;left:var(--lado);right:var(--lado);bottom:clamp(14px,3vh,30px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.4vw,18px)}
+.paradas button{appearance:none;background:none;border:0;color:#fff;font:600 15px/1.3 Inter,system-ui,sans-serif;text-align:left;padding:12px 0;min-height:48px;cursor:pointer}
+.paradas i{display:block;height:3px;border-radius:3px;background:rgba(255,255,255,.35);margin-bottom:9px;overflow:hidden}
+.paradas i::after{content:"";display:block;height:100%;background:var(--durazno);transform:scaleX(var(--p,0));transform-origin:0 50%}
+@media(max-width:600px){.paradas button{font-size:13px}}
+/* en vertical, el último texto va abajo para no tapar la cara */
+@media(max-aspect-ratio:4/5){.texto.fin{top:auto;bottom:108px}.pantalla{min-height:400px}}
+
+/* Tratamientos */
+#tratamientos .caja{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(32px,6vw,96px)}
+#tratamientos .intro p{margin-top:18px;color:var(--gris);max-width:32em}
+.lista li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:22px 0;border-top:1px solid var(--linea)}
+.lista li:last-child{border-bottom:1px solid var(--linea)}
+.lista h3{font:600 22px/1.25 var(--serif)}
+.lista p{color:var(--gris);grid-column:1}
+.lista b{font-weight:600;color:var(--azul);white-space:nowrap;grid-column:2;grid-row:1;align-self:baseline;font-variant-numeric:tabular-nums}
+
+/* Doctora */
+#clinica{background:var(--azul);color:#fff;padding:0}
+#clinica .caja{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#clinica img{width:100%;height:100%;min-height:360px;object-fit:cover}
+#clinica .dicho{padding:clamp(56px,7vw,112px) var(--lado) clamp(56px,7vw,112px) clamp(24px,6vw,88px);max-width:720px}
+#clinica p{margin-top:18px;color:#E6EDFF}
+.pasos{margin-top:32px;display:grid;gap:18px}
+.pasos b{display:block;font:600 20px/1.3 var(--serif);color:#fff}
+.pasos li{color:#E6EDFF;padding-left:20px;border-left:1px solid rgba(255,255,255,.4)}
+
+/* Cita */
+#cita{background:var(--claro)}
+#cita .caja{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+#cita form{margin-top:28px;display:grid;gap:20px}
+fieldset{border:0;margin:0;padding:0}
+label.t,legend{display:block;font-weight:600;margin-bottom:8px;padding:0}
+#cita select,#cita input[type=text]{width:100%;min-height:50px;font:16px Inter,system-ui,sans-serif;color:var(--tinta);background:#fff;border:1.5px solid #9FB4DE;border-radius:12px;padding:12px 14px}
+.fichas{display:flex;flex-wrap:wrap;gap:8px}
+.fichas label{position:relative;cursor:pointer}
+.fichas input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.fichas span{display:flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:99px;background:#fff;border:1.5px solid #9FB4DE;font-weight:500;font-variant-numeric:tabular-nums}
+.fichas input:checked+span{background:var(--azul);border-color:var(--azul);color:#fff}
+.fichas input:focus-visible+span{outline:3px solid var(--cielo);outline-offset:2px}
+#cita .btn{background:var(--azul);color:#fff;justify-self:start}
+#cita .btn:hover{background:var(--noche)}
+.tel{width:min(100%,350px);margin:0 auto;background:var(--noche);border-radius:44px;padding:11px;box-shadow:0 26px 50px -18px rgba(20,38,75,.5)}
+.pantalla{border-radius:34px;overflow:hidden;background:#EFE8DF;min-height:540px;display:flex;flex-direction:column}
+.barra{background:var(--azul);color:#fff;padding:22px 18px 14px;display:flex;align-items:center;gap:12px;font-weight:600;line-height:1.25}
+.barra span{width:40px;height:40px;border-radius:50%;background:var(--cielo);display:grid;place-items:center;flex:none}
+.barra svg{width:22px;height:22px}
+.barra small{display:block;font-weight:400;font-size:13px;color:#DCE7FF}
+.chat{padding:18px 14px;display:flex;flex-direction:column;gap:10px;flex:1;justify-content:flex-end;font-size:15px;line-height:1.45}
+.chat p{padding:10px 13px;border-radius:14px;max-width:88%;overflow-wrap:anywhere}
+.yo{align-self:flex-end;background:#D6F5C9;border-bottom-right-radius:4px!important}
+.ella{align-self:flex-start;background:#fff;border-bottom-left-radius:4px!important}
+.nota{font-size:14px;color:var(--gris)}
+[hidden]{display:none!important}
+
+/* Preguntas y visita */
+#preguntas .caja{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(28px,6vw,96px)}
+details{border-top:1px solid var(--linea)}
+details:last-child{border-bottom:1px solid var(--linea)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font-weight:600;font-size:18px;line-height:1.4}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:1;color:var(--azul);font-weight:400}
+details[open] summary::after{content:"–"}
+details p{padding:0 40px 22px 0;color:var(--gris)}
+
+#visita{background:var(--noche);color:#fff}
+#visita .caja{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+#visita .btn{margin-top:26px}
+#visita h3{font:600 20px/1.3 var(--serif);margin-bottom:12px}
+#visita dl{display:grid;grid-template-columns:auto auto;justify-content:start;gap:6px 22px;font-variant-numeric:tabular-nums}
+#visita dd{color:#DCE7FF}
+#visita p{color:#DCE7FF}
+#estado{margin-top:14px;font-weight:600;color:var(--durazno)!important}
+footer{background:var(--noche);color:#C9D6F2;font-size:14px;padding:22px var(--lado) 34px}
+footer .caja{border-top:1px solid rgba(255,255,255,.2);padding-top:22px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+footer a{display:inline-block;padding:10px 0;margin:-10px 0}
+
+@media(max-width:820px){
+  #tratamientos .caja,#clinica .caja,#cita .caja,#preguntas .caja,#visita .caja{grid-template-columns:minmax(0,1fr)}
+  #clinica .dicho{padding:48px var(--lado) 60px}
+  #clinica img{max-height:56vh}
+}
+@media(max-width:480px){
+  .marca{font-size:18px}
+  .acciones .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  #recorrido{height:auto}
+  .escenario{position:relative;top:0}
+  .paradas{display:none}
+  *{transition:none!important}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<a class="salto" href="#tratamientos">Saltar el recorrido</a>
+<header>
+  <p class="aviso">Demo: clínica, doctora y precios ficticios</p>
+  <div class="caja">
+    <a class="marca" href="#recorrido">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2c-2.3-1.6-5.2-1.4-6.6.6-1.5 2.1-1 5.6.2 9 .7 2 1.2 4 2.1 5.4.5.8 1.6.7 2-.1.5-1.2.7-2.7 1.3-3.8.3-.5 1.1-.5 1.4 0 .6 1.1.8 2.6 1.3 3.8.4.8 1.5.9 2 .1.9-1.4 1.4-3.4 2.1-5.4 1.2-3.4 1.7-6.9.2-9-1.4-2-4.3-2.2-6.6-.6-.3.2-.6.2-.9 0Z"/></svg>
+      Sonrisa Plena
+    </a>
+    <nav aria-label="Principal">
+      <a href="#tratamientos">Tratamientos</a>
+      <a href="#clinica">La clínica</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="#visita">Horario</a>
+    </nav>
+    <a class="btn" href="#cita">Pedir cita</a>
+  </div>
+</header>
+
+<main>
+<section id="recorrido" aria-label="Recorrido por la clínica">
+  <div class="escenario">
+    <div class="capas">
+      <div class="capa"><img alt="Fachada de la clínica al anochecer, con las luces encendidas" src="img/1-fachada.webp" fetchpriority="high"></div>
+      <div class="capa"><img alt="Recepción con mostrador azul y sillones" src="img/2-recepcion.webp"></div>
+      <div class="capa"><img alt="Consultorio dental con ventana hacia un jardín" src="img/3-consultorio.webp"></div>
+      <div class="capa"><img alt="Mujer sonriendo en un jardín" src="img/4-sonrisa.webp"></div>
+    </div>
+    <div class="sombra"></div>
+    <div class="texto">
+      <h1>Pasa adelante, te estábamos esperando</h1>
+      <p>Clínica dental para toda la familia. Baja por la página y conoce el lugar antes de venir.</p>
+      <div class="acciones"><a class="btn" href="#cita">Pedir cita por WhatsApp</a><a class="btn linea" href="#tratamientos">Ver tratamientos</a></div>
+    </div>
+    <div class="texto"><h2>Aquí te recibimos por tu nombre</h2><p>Llegas a la hora de tu cita, avisas en recepción y te sientas un momento. Nada más.</p></div>
+    <div class="texto"><h2>Primero te explicamos</h2><p>Ves qué tiene tu diente, qué opciones hay y cuánto cuesta cada una. Tú decides.</p></div>
+    <div class="texto fin"><h2>Y sales sonriendo</h2><p>El día antes de tu próxima cita te escribimos para recordártela.</p>
+      <div class="acciones"><a class="btn" href="#cita">Pedir cita por WhatsApp</a></div></div>
+    <div class="paradas" role="group" aria-label="Paradas del recorrido">
+      <button type="button"><i></i>Llegada</button><button type="button"><i></i>Recepción</button><button type="button"><i></i>Consultorio</button><button type="button"><i></i>Tu sonrisa</button>
+    </div>
+  </div>
+</section>
+
+<section class="banda" id="tratamientos">
+  <div class="caja">
+    <div class="intro"><h2>Tratamientos y precios claros</h2>
+      <p>El precio final depende de tu caso y te lo damos por escrito antes de empezar. Si el tratamiento es largo, puedes pagarlo por abonos.</p>
+      <p class="nota">Precios de ejemplo para la demostración.</p></div>
+    <ul class="lista">
+      <li><h3>Evaluación</h3><b>Q100</b><p>Revisión completa y plan de tratamiento con costos.</p></li>
+      <li><h3>Limpieza dental</h3><b>desde Q250</b><p>Quitamos sarro y placa, y pulimos los dientes.</p></li>
+      <li><h3>Rellenos</h3><b>desde Q300</b><p>Reparamos caries con resina del color de tu diente.</p></li>
+      <li><h3>Extracciones</h3><b>desde Q350</b><p>Con anestesia local e indicaciones para tu recuperación.</p></li>
+      <li><h3>Blanqueamiento</h3><b>desde Q1,200</b><p>Aclaramos el tono después de revisar que tus dientes estén sanos.</p></li>
+      <li><h3>Ortodoncia</h3><b>desde Q6,000</b><p>Brackets con controles mensuales y pago por abonos.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="clinica">
+  <div class="caja">
+    <img src="img/3-consultorio.webp" alt="Sillón dental azul del consultorio" loading="lazy">
+    <div class="dicho">
+      <h2>Te atiende la Dra. Elena Morales</h2>
+      <p>La misma doctora te ve en cada cita, conoce tu historial y le da seguimiento a tu tratamiento de principio a fin.</p>
+      <ol class="pasos">
+        <li><b>Conversamos</b>Nos cuentas qué te molesta, si tomas medicinas y si tienes alergias.</li>
+        <li><b>Revisamos</b>Vemos dientes y encías, y te enseñamos lo que encontramos.</li>
+        <li><b>Decides con calma</b>Te llevas el plan y los costos. No tienes que empezar ese día.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="banda" id="cita">
+  <div class="caja">
+    <div>
+      <h2>Tu cita en un mensaje</h2>
+      <form id="form">
+        <div><label class="t" for="servicio">¿Qué necesitas?</label>
+          <select id="servicio"><option value="una evaluación">Evaluación</option><option value="una limpieza dental">Limpieza dental</option><option value="un relleno">Relleno</option><option value="una extracción">Extracción</option><option value="un blanqueamiento">Blanqueamiento</option><option value="información de ortodoncia">Información de ortodoncia</option><option value="atención por dolor">Tengo dolor</option></select></div>
+        <fieldset><legend>¿Qué día?</legend><div class="fichas" id="dias"></div></fieldset>
+        <fieldset><legend>¿A qué hora?</legend><div class="fichas" id="horas"></div></fieldset>
+        <div><label class="t" for="nombre">Tu nombre</label><input type="text" id="nombre" autocomplete="given-name" maxlength="60"></div>
+        <button class="btn" type="submit">Enviar por WhatsApp</button>
+        <p class="nota" id="resultado" role="status">Esta es una demostración: el botón no envía nada.</p>
+      </form>
+    </div>
+    <div class="tel" aria-label="Vista previa del mensaje">
+      <div class="pantalla">
+        <div class="barra"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3.2c-2.3-1.6-5.2-1.4-6.6.6-1.5 2.1-1 5.6.2 9 .7 2 1.2 4 2.1 5.4.5.8 1.6.7 2-.1.5-1.2.7-2.7 1.3-3.8.3-.5 1.1-.5 1.4 0 .6 1.1.8 2.6 1.3 3.8.4.8 1.5.9 2 .1.9-1.4 1.4-3.4 2.1-5.4 1.2-3.4 1.7-6.9.2-9-1.4-2-4.3-2.2-6.6-.6-.3.2-.6.2-.9 0Z"/></svg></span><div>Sonrisa Plena<small>Clínica dental</small></div></div>
+        <div class="chat"><p class="yo" id="mensaje">Hola, quisiera pedir una cita.</p><p class="ella" id="respuesta" hidden></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="banda" id="preguntas">
+  <div class="caja">
+    <h2>Lo que más nos preguntan</h2>
+    <div>
+      <details open><summary>¿Necesito cita?</summary><p>Sí, así no esperas. Si tienes dolor, escríbenos y te buscamos un espacio lo antes posible.</p></details>
+      <details><summary>¿Puedo pagar por abonos?</summary><p>Sí, en tratamientos largos como la ortodoncia. En cada visita te decimos cuánto llevas pagado y cuánto falta.</p></details>
+      <details><summary>¿Atienden a niños?</summary><p>Sí. La primera visita es corta, para que conozcan el lugar y a la doctora sin presión.</p></details>
+      <details><summary>¿Cada cuánto debo venir?</summary><p>Para la mayoría de personas, cada seis meses. Según tus dientes y encías, la doctora puede recomendarte otro plazo.</p></details>
+      <details><summary>¿Y si no puedo llegar a mi cita?</summary><p>Avísanos por WhatsApp y la movemos a otro día.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="banda" id="visita">
+  <div class="caja">
+    <div><h2>Ven a conocernos</h2><a class="btn" href="#cita">Pedir cita</a></div>
+    <div><h3>Horario</h3>
+      <dl><dt>Lunes a viernes</dt><dd>8:00 a 17:00</dd><dt>Sábado</dt><dd>8:00 a 12:00</dd><dt>Domingo</dt><dd>Cerrado</dd></dl>
+      <p id="estado"></p></div>
+    <div><h3>Contacto</h3><p>Avenida de Ejemplo 12-34<br>Ciudad de Guatemala<br>Teléfono 5555-0100</p></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="caja"><span>Clínica Dental Sonrisa Plena, sitio de demostración. Imágenes generadas con IA.</span><a href="https://sonrisa-plena-demo.netlify.app/registro">Acceso del personal</a></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const lim=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const suave=x=>x*x*(3-2*x);
+
+/* ---- Recorrido: la posición del scroll (0 a 4) mueve la cámara ---- */
+const zona=$('#recorrido'),capas=$$('.capa'),textos=$$('.texto'),botones=$$('.paradas button'),barras=$$('.paradas i');
+const quieto=matchMedia('(prefers-reduced-motion:reduce)');
+/* foco: punto de cada foto (fracción 0 a 1) hacia el que avanza la cámara */
+const foco=[[.5,.6],[.565,.24],[.56,.2],[.58,.45]];
+const acerca=[1.9,1.55,1.4,1.06];
+const C=.16; /* medio ancho del fundido entre escenas */
+let actual=0,meta=0,corriendo=false;
+const largo=()=>zona.offsetHeight-$('.escenario').offsetHeight;
+const inicio=()=>zona.getBoundingClientRect().top+scrollY-98;
+function pinta(t){
+  capas.forEach((c,k)=>{
+    const entra=k?lim((t-(k-C))/(2*C)):1;
+    const sale=k<3?lim((t-(k+1-C))/(2*C)):0;
+    /* la escena nueva se funde encima; la anterior se queda debajo hasta quedar cubierta */
+    const op=sale>=1?0:suave(entra);
+    c.style.opacity=op;c.style.visibility=op>.001?'visible':'hidden';
+    if(op<=.001)return;
+    const p=lim((t-(k-C))/(1+2*C));
+    /* en pantallas angostas la foto se recorta a los lados: se corrige el foco */
+    const W=c.offsetWidth,H=c.offsetHeight,iw=Math.max(W,H*16/9);
+    const x=k<3?lim(.5+(foco[k][0]-.5)*iw/W):.5;
+    c.style.transformOrigin=x*100+'% '+foco[k][1]*100+'%';
+    c.style.transform=`scale(${1+(acerca[k]-1)*p**1.7})`;
+  });
+  textos.forEach((x,k)=>{
+    const a=k?lim((t-(k+.12))/.18):1,b=k<3?lim((t-(k+.66))/.18):0,op=a*(1-b);
+    x.style.opacity=op;x.style.visibility=op>.02?'visible':'hidden';
+    x.style.transform=`translateY(${(1-a)*24-b*24}px)`;
+  });
+  barras.forEach((b,k)=>b.style.setProperty('--p',lim(t-k)));
+  botones.forEach((b,k)=>b.setAttribute('aria-current',k===Math.min(3,Math.floor(t))));
+}
+function cuadro(){
+  actual+=(meta-actual)*.12;
+  if(Math.abs(meta-actual)<.0008)actual=meta;
+  pinta(actual);
+  if(actual!==meta)requestAnimationFrame(cuadro);else corriendo=false;
+}
+function mide(){
+  if(quieto.matches){actual=meta=0;pinta(0);return}
+  meta=lim((scrollY-inicio())/largo())*4;
+  if(!corriendo){corriendo=true;requestAnimationFrame(cuadro)}
+}
+addEventListener('scroll',mide,{passive:true});addEventListener('resize',mide);quieto.addEventListener('change',mide);
+botones.forEach((b,k)=>b.addEventListener('click',()=>scrollTo({top:inicio()+largo()*(k?(k+.42)/4:0)})));
+mide();
+
+/* ---- Horario ---- */
+const feriado=d=>['1-1','1-5','15-9','1-11','25-12'].includes(d.getDate()+'-'+(d.getMonth()+1));
+const horario=d=>d===0?null:d===6?[8,12]:[8,17];
+{
+  const h=new Date(),r=feriado(h)?null:horario(h.getDay()),hora=h.getHours()+h.getMinutes()/60;
+  $('#estado').textContent=r&&hora>=r[0]&&hora<r[1]?`Abierto ahora, hasta las ${r[1]}:00`:'Cerrado en este momento';
+}
+
+/* ---- Mensaje de la cita ---- */
+const nombres=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const meses=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const dias=[];
+for(let i=1;dias.length<5;i++){const d=new Date();d.setDate(d.getDate()+i);if(horario(d.getDay())&&!feriado(d))dias.push(d)}
+const ficha=(grupo,valor,texto,marcada)=>{
+  const l=document.createElement('label'),i=document.createElement('input'),s=document.createElement('span');
+  i.type='radio';i.name=grupo;i.id=grupo+valor;i.value=valor;i.checked=marcada;s.textContent=texto;l.append(i,s);return l};
+$('#dias').append(...dias.map((d,i)=>ficha('dia',i,`${nombres[d.getDay()].slice(0,3)} ${d.getDate()}`,i===0)));
+const elegido=n=>$(`input[name=${n}]:checked`).value;
+function ponHoras(){
+  const sab=dias[elegido('dia')].getDay()===6,op=sab?['8:00','9:00','10:00','11:00']:['8:00','10:00','14:00','16:00'];
+  const antes=$('input[name=hora]:checked')?.value;
+  $('#horas').replaceChildren(...op.map((h,i)=>ficha('hora',h,h,op.includes(antes)?h===antes:i===1)));
+}
+const cuando=()=>{const d=dias[elegido('dia')];return `el ${nombres[d.getDay()]} ${d.getDate()} de ${meses[d.getMonth()]} a las ${elegido('hora')}`};
+function escribe(){
+  const n=$('#nombre').value.trim();
+  $('#mensaje').textContent=`Hola${n?', soy '+n:''}. Quisiera ${$('#servicio').value} ${cuando()}. ¿Tienen espacio?`;
+  $('#respuesta').hidden=true;
+  $('#resultado').textContent='Esta es una demostración: el botón no envía nada.';
+}
+$('#form').addEventListener('input',e=>{if(e.target.name==='dia')ponHoras();escribe()});
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('#nombre').value.trim();
+  $('#respuesta').textContent=`¡Hola${n?', '+n:''}! Sí tenemos espacio ${cuando()}. Un día antes te mandamos un recordatorio.`;
+  $('#respuesta').hidden=false;
+  $('#resultado').textContent='Demostración: no se envió nada. En el sitio de tu clínica, este botón abre WhatsApp con el mensaje ya escrito.';
+});
+ponHoras();escribe();
+}
+</script>
+</body>
+</html>
